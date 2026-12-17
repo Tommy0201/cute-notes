@@ -6,7 +6,7 @@ Plain HTML, no build step. Storage is [Supabase](https://supabase.com) (free tie
 
 ## 1. Database (Supabase, about 3 minutes)
 
-1. Create a free project at supabase.com.
+1. Already done: project **Cute Notes** (US West) has the table, rules and live updates, and `config.js` is filled in. To rebuild it elsewhere: create a free project at supabase.com.
 2. Open **SQL Editor → New query**, paste everything from `setup.sql`, and press **Run**.
 3. Open **Project Settings → API** and copy the **Project URL** and the **anon / publishable** key.
 4. Paste both into `config.js` and commit. Never paste the `service_role` key.
