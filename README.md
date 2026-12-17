@@ -1,0 +1,33 @@
+# Miu & PMinh notes
+
+A private little note box for two. Pick who you are, add a craving (Miu) or write a note for the other person, and both of you see everything live.
+
+Plain HTML, no build step. Storage is [Supabase](https://supabase.com) (free tier); hosting is [Vercel](https://vercel.com) (free tier).
+
+## 1. Database (Supabase, about 3 minutes)
+
+1. Create a free project at supabase.com.
+2. Open **SQL Editor → New query**, paste everything from `setup.sql`, and press **Run**.
+3. Open **Project Settings → API** and copy the **Project URL** and the **anon / publishable** key.
+4. Paste both into `config.js` and commit. Never paste the `service_role` key.
+
+## 2. Website (Vercel, about 2 minutes)
+
+1. Sign in at vercel.com with GitHub.
+2. **Add New → Project**, pick this repository, leave every setting as it is, press **Deploy**.
+3. You get a link like `miu-pminh-notes.vercel.app`. Every push to `main` redeploys automatically.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole app: layout, styles and logic |
+| `config.js` | Your Supabase URL and public key |
+| `setup.sql` | Creates the `notes` table, open access rules and live updates |
+| `supabase.js` | Supabase browser library v2.119.2, bundled so no CDN is needed |
+
+## Good to know
+
+- Anyone with the link can read, add, edit and delete notes. There is no login.
+- Without `config.js` filled in, the page still works but saves only in that browser.
+- Free Supabase projects pause after about a week with no visits; open the dashboard and press **Restore** if that happens.
