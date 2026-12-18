@@ -31,3 +31,12 @@ Plain HTML, no build step. Storage is [Supabase](https://supabase.com) (free tie
 - Anyone with the link can read, add, edit and delete notes. There is no login.
 - Without `config.js` filled in, the page still works but saves only in that browser.
 - Free Supabase projects pause after about a week with no visits; open the dashboard and press **Restore** if that happens.
+
+## Email notifications
+
+Every new note or craving emails the person it is for, from ng.phucminh04@gmail.com:
+PMinh → Miu goes to Miu's inbox, Miu → PMinh goes to PMinh's.
+
+- `supabase/functions/notify-note/index.ts`: the Edge Function that sends the email (Gmail SMTP, port 465).
+- `supabase/notify.sql`: the trigger that calls it after each insert.
+- It needs one secret in Supabase (Edge Functions → Secrets): `GMAIL_APP_PASSWORD`, a Gmail app password from https://myaccount.google.com/apppasswords. Optional: `SITE_URL` adds an "Open the note box" button.
